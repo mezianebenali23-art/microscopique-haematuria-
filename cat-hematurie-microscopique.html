@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAT – Hématurie microscopique</title>
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#14232e;--mute:#5a6b77;--line:#d5dee4;--acc:#0f5c73;--acc2:#e08a1e;--lo:#1d7a4d;--mid:#b07a00;--hi:#b4381a;--soft:#e4f0f4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e171d;--card:#16232b;--ink:#e6eef2;--mute:#9db0bb;--line:#2a3b46;--acc:#5bc0dc;--acc2:#f0a64a;--lo:#5fcf93;--mid:#f0c04a;--hi:#f08b52;--soft:#1b303a}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,serif;padding:16px;max-width:760px;margin:0 auto}
+h1{font:700 1.45rem/1.2 system-ui,sans-serif;margin:8px 0 4px}
+h2{font:700 1.05rem system-ui,sans-serif;margin:0 0 8px}
+.src{font:.8rem system-ui,sans-serif;color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.g{grid-template-columns:1fr}}
+label.f{display:block;font:600 .85rem system-ui,sans-serif;color:var(--mute)}
+select,input[type=number]{width:100%;font:1rem system-ui,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:4px}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;font:.95rem system-ui,sans-serif;margin:8px 0;cursor:pointer}
+.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc)}
+#res{border-left:8px solid var(--line)}
+#res.lo{border-left-color:var(--lo)}#res.mid{border-left-color:var(--mid)}#res.hi{border-left-color:var(--hi)}
+.tag{font:800 1.3rem system-ui,sans-serif}
+.lo .tag{color:var(--lo)}.mid .tag{color:var(--mid)}.hi .tag{color:var(--hi)}
+ul{padding-left:20px;margin:6px 0}li{margin:5px 0}
+.act{font:600 .9rem system-ui,sans-serif;border:0;background:var(--acc2);color:#1b1200;padding:10px 16px;border-radius:8px;cursor:pointer;margin-top:8px}
+.note{font:.78rem system-ui,sans-serif;color:var(--mute)}
+details summary{font:600 .95rem system-ui,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Hématurie microscopique : CAT</h1>
+<p class="src">D'après AUA/SUFU 2020, amendement 2025 (J Urol 2025;213:547). Adulte, hématurie asymptomatique.</p>
+
+<div class="card">
+<h2>1. Avant de classer</h2>
+<ul>
+<li>Définition : ≥ 3 GR/champ (fort grossissement) sur <b>un seul</b> échantillon bien prélevé. Bandelette + : confirmer au microscope.</li>
+<li>Écarter une cause bénigne : ITU (traiter puis recontrôler), règles, effort intense, lithiase, traumatisme, manœuvre récente.</li>
+<li>Signes de néphropathie médicale (protéinurie, créatinine ↑, cylindres, hématies dysmorphiques, HTA) : avis néphro <b>et</b> bilan urologique selon le risque.</li>
+<li>Anticoagulants / antiagrégants : ne dispensent pas du bilan.</li>
+<li>Hématurie macroscopique : autre conduite (cystoscopie + imagerie haut appareil).</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>2. Stratification du risque</h2>
+<div class="g">
+<label class="f">Sexe<select id="sx"><option value="h">Homme</option><option value="f">Femme</option></select></label>
+<label class="f">Âge (ans)<input type="number" id="ag" min="18" max="110" inputmode="numeric" placeholder="ex. 52"></label>
+<label class="f">Tabac<select id="tb"><option value="0">Jamais ou &lt; 10 PA</option><option value="1">10 à 30 PA</option><option value="2">&gt; 30 PA</option></select></label>
+<label class="f">GR / champ (1 ECBU)<select id="rb"><option value="0">3 à 10</option><option value="1">11 à 25</option><option value="2">&gt; 25</option></select></label>
+</div>
+<label class="ck"><input type="checkbox" id="gh"><span>ATCD d'hématurie macroscopique</span></label>
+<label class="ck"><input type="checkbox" id="fr"><span>Autre facteur de risque urothélial : exposition chimique/professionnelle, irradiation pelvienne, cyclophosphamide, sonde à demeure ou corps étranger, SBAU irritatifs sans infection</span></label>
+<label class="ck"><input type="checkbox" id="gn"><span>Syndrome tumoral génétique (perso ou familial) touchant rein / haut appareil</span></label>
+<label class="ck"><input type="checkbox" id="rp"><span>Contrôle déjà fait : hématurie persistante sur ECBU répété (patient initialement à risque faible, jamais exploré)</span></label>
+<button class="act" id="go">Calculer</button>
+</div>
+
+<div class="card" id="res" aria-live="polite" hidden>
+<div class="tag" id="tg"></div>
+<p id="why" class="note"></p>
+<ul id="cat"></ul>
+<button class="act" id="cp">Copier la CAT</button>
+</div>
+
+<div class="card">
+<details><summary>Après un bilan négatif / limites</summary>
+<ul>
+<li>Bilan négatif : ECBU de contrôle à environ 12 mois ; si hématurie persistante ou nouvelle macroscopie, réévaluer (le risque de cancer est faible mais non nul).</li>
+<li>Cytologie / marqueurs urinaires : pas en routine pour décider de la cystoscopie (faible ou haut risque). Option chez le risque intermédiaire qui refuse la cystoscopie, après information sur le risque de ne pas voir l'urothélium.</li>
+<li>Si l'uroscanner n'est pas disponible : IRM-uro ou, si contre-indication au contraste, pyélographie rétrograde + imagerie rénale (écho). À défaut, cystoscopie + écho en attendant, et le dire au patient.</li>
+<li>Seuils d'âge et de tabac : tableau 2025 repris d'une source secondaire. Vérifier sur le texte complet AUA avant usage en pratique ; le jugement clinique prime.</li>
+</ul></details>
+</div>
+<p class="note">Aide à la décision. Ne remplace pas le jugement clinique.</p>
+
+<script>
+function $(i){return document.getElementById(i)}
+var out="";
+$("go").onclick=function(){
+ var a=parseInt($("ag").value,10);
+ if(isNaN(a)||a<18){$("ag").focus();return}
+ var m=$("sx").value==="h",tb=+$("tb").value,rb=+$("rb").value,gh=$("gh").checked,fr=$("fr").checked,gn=$("gn").checked,rp=$("rp").checked,r=[];
+ var hi=[],mid=[];
+ if(gh)hi.push("ATCD de macroscopique");
+ if(rb===2)hi.push("> 25 GR/champ");
+ if(tb===2)hi.push("> 30 PA");
+ if(m&&a>=60)hi.push("homme ≥ 60 ans");
+ if(rb===1)mid.push("11–25 GR/champ");
+ if(tb===1)mid.push("10–30 PA");
+ if(m&&a>=40&&a<60)mid.push("homme 40–59 ans");
+ if(!m&&a>=60)mid.push("femme ≥ 60 ans");
+ if(fr)mid.push("autre facteur de risque");
+ if(rp)mid.push("persistance sur ECBU répété");
+ var lvl,cls,t,c=[];
+ if(hi.length){lvl="hi";t="Risque ÉLEVÉ";r=hi;
+  c=["Cystoscopie (lumière blanche)","Imagerie axiale du haut appareil : uroscanner multiphasique","Si contraste contre-indiqué : IRM-uro, ou pyélographie rétrograde + imagerie rénale"]}
+ else if(mid.length){lvl="mid";t="Risque INTERMÉDIAIRE";r=mid;
+  c=["Cystoscopie + échographie rénale","Si le patient refuse la cystoscopie : cytologie ou marqueur urinaire validé possible, après information","Sans cystoscopie : ECBU à 12 mois ; si persistance, cystoscopie"]}
+ else{lvl="lo";t="Risque FAIBLE / négligeable";r=["homme < 40 ans ou femme < 60 ans, 3–10 GR/champ, tabac < 10 PA, aucun autre facteur"];
+  c=["Pas de cystoscopie ni d'imagerie d'emblée","ECBU de contrôle dans les 6 mois","Si hématurie persistante : reclasser (intermédiaire ou élevé) et explorer","Si ECBU négatif : arrêt du bilan urologique"]}
+ if(gn)c.push("Syndrome génétique : imagerie du haut appareil quel que soit le niveau de risque");
+ var res=$("res");res.hidden=false;res.className="card "+lvl;
+ $("tg").textContent=t;
+ $("why").textContent="Critères retenus : "+r.join(", ")+".";
+ var u=$("cat");u.innerHTML="";c.forEach(function(x){var l=document.createElement("li");l.textContent=x;u.appendChild(l)});
+ out="Hématurie microscopique – "+t+"\n"+$("why").textContent+"\nCAT :\n- "+c.join("\n- ");
+ res.scrollIntoView({behavior:"smooth",block:"nearest"});
+};
+$("cp").onclick=function(){try{navigator.clipboard.writeText(out);this.textContent="Copié"}catch(e){this.textContent="Copie impossible"}};
+</script>
+</body>
+</html>
